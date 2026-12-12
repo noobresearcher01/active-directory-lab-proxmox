@@ -8,11 +8,11 @@
 
 A hands-on Active Directory lab built from scratch on Proxmox: one Domain Controller, one domain-joined Windows client, OUs, users, security groups, and a Group Policy Object that is pushed and verified.
 
-This is **Phase 1** of a larger project to **automate Active Directory administration** (see the [Roadmap](#-roadmap)).
+This is **Phase 1** of a larger project: building a small fictional company's IT and security (automation, IAM, SIEM, pentesting and EBIOS RM risk analysis) on top of this lab. See the [Roadmap](#-roadmap).
 
 ---
 
-## Lab Guides
+## 📚 Lab Guides
 
 | # | Guide | What it covers |
 |---|---|---|
@@ -23,7 +23,7 @@ Follow them in order.
 
 ---
 
-## Lab Overview
+## 🧭 Lab Overview
 
 | Component | Details |
 |---|---|
@@ -46,7 +46,7 @@ Follow them in order.
 
 ---
 
-## What You Will Learn
+## 🎯 What You Will Learn
 
 - Creating an isolated virtual network in Proxmox
 - Installing Windows Server 2019 with VirtIO drivers
@@ -58,7 +58,7 @@ Follow them in order.
 
 ---
 
-## Active Directory Structure
+## 🌳 Active Directory Structure
 
 ```
 corp.local
@@ -72,7 +72,7 @@ corp.local
         └── HelpDesk (Global Security Group)
 ```
 
-## Repository Structure
+## 📂 Repository Structure
 
 ```
 .
@@ -101,7 +101,7 @@ corp.local
 
 ---
 
-## Troubleshooting
+## 🛠️ Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -114,16 +114,111 @@ corp.local
 
 ---
 
-## Roadmap
+## 🗺️ Roadmap
 
-This lab is the manual foundation for an **Active Directory automation project**. Planned next steps:
+This lab is the foundation of a bigger idea: treat `corp.local` as a **small fictional company** and build its IT and security, one project at a time, the way a real organization would grow. Every future project (automation, IAM, SIEM, pentesting, risk analysis) plugs into this same environment.
 
+### 🏢 The fictional company
+
+# to define yet
+
+| Item | To define |
+|---|---|
+| Name and sector | e.g. a mid-size services company |
+| Size | ~50 employees |
+| Departments | HR, IT Support (done), plus Finance, Sales, Development |
+| Critical assets | employee data (HR), financial records, source code, AD itself |
+| Core systems | Domain Controllers, file server, workstations, SIEM, firewall |
+| Regulations and constraints | e.g. GDPR, ISO 27001 as the target framework |
+
+### 📍 Phases
+
+| Phase | Theme | Status |
+|---|---|---|
+| 1 | Foundation: DC01, CLIENT01, OUs, users, groups, GPO | ✅ Done |
+| 2 | Core infrastructure and automation | ⬜ Planned |
+| 3 | Identity and Access Management (IAM) | ⬜ Planned |
+| 4 | Security monitoring (SIEM) | ⬜ Planned |
+| 5 | Hardening and vulnerability management | ⬜ Planned |
+| 6 | Offensive security (pentest and purple team) | ⬜ Planned |
+| 7 | Governance, incident response and resilience | ⬜ Planned |
+| Track | Risk management with **EBIOS RM** (runs alongside the phases) | ⬜ Planned |
+
+#### Phase 2: Core infrastructure and automation
 - [ ] Automate OU, user, and group creation with **PowerShell**
-- [ ] Bulk user onboarding from a CSV file
+- [ ] Bulk user onboarding from a CSV file, plus an offboarding workflow
+- [ ] Add departments: Finance, Sales, Development, and OUs for Servers and Workstations
+- [ ] Add a second Domain Controller (redundancy) and DHCP
+- [ ] Add a file server with group-based permissions (AGDLP model)
+- [ ] More GPOs: password policy, drive mappings, software restrictions
 - [ ] Automate DC01 and CLIENT01 provisioning
-- [ ] Add more GPOs (password policy, drive mappings, software restrictions)
-- [ ] Add file shares with group-based permissions
-- [ ] Document a user offboarding workflow
+- [ ] Backups and Proxmox snapshot strategy
+
+#### Phase 3: Identity and Access Management (IAM)
+- [ ] Role-based access control (RBAC) mapped to job roles
+- [ ] Joiner / Mover / Leaver process, scripted
+- [ ] Admin tiering (separate admin accounts, no daily use of Domain Admin)
+- [ ] Local admin password management (Windows LAPS)
+- [ ] Internal PKI with Active Directory Certificate Services
+- [ ] MFA and SSO with an open-source identity provider (e.g. Keycloak) federated with AD
+- [ ] Periodic access reviews and privileged access documentation
+
+#### Phase 4: Security monitoring (SIEM)
+- [ ] Network segmentation with a firewall (e.g. pfSense or OPNsense): LAN, servers, DMZ
+- [ ] Deploy a SIEM (e.g. Wazuh) and install agents on DC01 and CLIENT01
+- [ ] Collect Windows event logs and Sysmon data
+- [ ] Detection rules mapped to **MITRE ATT&CK**
+- [ ] Dashboards and alerting (failed logons, privilege changes, new admin accounts)
+- [ ] Network IDS (e.g. Suricata or Zeek)
+
+#### Phase 5: Hardening and vulnerability management
+- [ ] Apply Microsoft security baselines and CIS Benchmarks through GPO
+- [ ] Vulnerability scanning (e.g. OpenVAS / Greenbone) on a schedule
+- [ ] Patch management (WSUS)
+- [ ] AD security audits with tools like PingCastle and BloodHound
+- [ ] Before and after comparison of the hardening results
+
+#### Phase 6: Offensive security (pentest and purple team)
+*Only inside this isolated lab network, never against systems you don't own.*
+- [ ] Attack the lab from a Kali machine: enumeration, password spraying, Kerberoasting, AS-REP roasting, pass-the-hash, BloodHound attack paths
+- [ ] Check whether the SIEM from Phase 4 **detects** each attack, and write the missing detections (purple teaming)
+- [ ] Write a professional pentest report with findings and remediation
+- [ ] Re-test after fixing
+
+#### Phase 7: Governance, incident response and resilience
+- [ ] Security policies (password, access control, acceptable use)
+- [ ] Incident response plan and a tabletop exercise
+- [ ] Business continuity and disaster recovery test (restore DC01 from backup)
+- [ ] Map controls to **ISO 27001** (Annex A)
+
+### 🛡️ Risk management track: EBIOS RM
+
+[EBIOS Risk Manager](https://cyber.gouv.fr/la-methode-ebios-risk-manager) is the French ANSSI risk analysis method. It is best done **early**, right after Phase 2 once the company architecture exists, so that later security phases respond to real risks instead of a generic checklist. Then revisit it after each major phase.
+
+| EBIOS RM workshop | Applied to this company | Feeds into |
+|---|---|---|
+| 1. Scope and security baseline | Business assets, feared events, current controls (AD, GPOs, backups) | Phases 2 to 3 |
+| 2. Risk sources | Who would attack (cybercriminals, malicious insider...) and what they want | Phase 4 |
+| 3. Strategic scenarios | Attack paths through the ecosystem (suppliers, admins, remote access) | Phases 3 to 4 |
+| 4. Operational scenarios | Technical attack sequences, linked to MITRE ATT&CK | Phase 6 (pentest validates them) |
+| 5. Risk treatment | Treatment plan, residual risk, monitoring indicators | Phases 5 and 7 |
+
+### 🗂️ Planned repository layout
+
+```
+.
+├── docs/
+│   ├── company-profile.md
+│   ├── 01-active-directory-configuration-and-installation.md
+│   ├── 02-active-directory-tasks.md
+│   └── ebios-rm/                  # workshops 1 to 5
+├── scripts/
+│   ├── provisioning/              # Phase 2
+│   └── iam/                       # Phase 3
+├── siem/                          # Phase 4: configs and detection rules
+├── pentest/                       # Phase 6: scenarios and reports
+└── governance/                    # Phase 7: policies and IR plan
+```
 
 <details>
 <summary>Preview: the same OU, user, and group setup in PowerShell</summary>
@@ -167,4 +262,5 @@ This is an isolated learning lab using evaluation software. Do not reuse these c
 Released under the [MIT License](LICENSE).
 
 ## About
+
 Built by Mohammed Umeruddin (always a curious learner) as part of my journey of understanding and figuring out how system administration works and how does security play a part in it, I will be including many many security and other automation stuff on this project in coming times. If you have any suggestions or would like to chat about security or tech contact me on Linkedin: "https://linkedin.com/in/mohammedumeruddin" 
