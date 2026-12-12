@@ -1,4 +1,4 @@
-# 🖥️ Active Directory Home Lab on Proxmox
+# Active Directory Home Lab on Proxmox
 
 ![Windows Server](https://img.shields.io/badge/Windows%20Server-2019-0078D4?logo=windows&logoColor=white)
 ![Windows 10](https://img.shields.io/badge/Windows%2010-Pro-0078D4?logo=windows10&logoColor=white)
@@ -12,7 +12,7 @@ This is **Phase 1** of a larger project: building a small fictional company's IT
 
 ---
 
-## 📚 Lab Guides
+## Lab Guides
 
 | # | Guide | What it covers |
 |---|---|---|
@@ -23,7 +23,7 @@ Follow them in order.
 
 ---
 
-## 🧭 Lab Overview
+## Lab Overview
 
 | Component | Details |
 |---|---|
@@ -46,7 +46,7 @@ Follow them in order.
 
 ---
 
-## 🎯 What You Will Learn
+## What Will we Learn
 
 - Creating an isolated virtual network in Proxmox
 - Installing Windows Server 2019 with VirtIO drivers
@@ -58,7 +58,7 @@ Follow them in order.
 
 ---
 
-## 🌳 Active Directory Structure
+## Active Directory Structure
 
 ```
 corp.local
@@ -72,7 +72,7 @@ corp.local
         └── HelpDesk (Global Security Group)
 ```
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```
 .
@@ -114,7 +114,7 @@ corp.local
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 This lab is the foundation of a bigger idea: treat `corp.local` as a **small fictional company** and build its IT and security, one project at a time, the way a real organization would grow. Every future project (automation, IAM, SIEM, pentesting, risk analysis) plugs into this same environment.
 
