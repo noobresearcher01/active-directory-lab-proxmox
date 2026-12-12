@@ -118,9 +118,7 @@ corp.local
 
 This lab is the foundation of a bigger idea: treat `corp.local` as a **small fictional company** and build its IT and security, one project at a time, the way a real organization would grow. Every future project (automation, IAM, SIEM, pentesting, risk analysis) plugs into this same environment.
 
-### 🏢 The fictional company
-
-# to define yet
+### 🏢 The fictional company | To define yet |
 
 | Item | To define |
 |---|---|
